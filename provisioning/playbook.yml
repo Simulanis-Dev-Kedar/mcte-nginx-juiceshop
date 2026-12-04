@@ -1,0 +1,21 @@
+
+---
+- name: Configure MCTE CyberRange Application VMs
+  hosts: nginx:juiceshop
+  become: true
+  gather_facts: true
+
+  vars:
+    wazuh_manager_address: "10.10.1.17"
+
+    mcte_team: "{{ 'Blue' if inventory_hostname == 'nginx' else 'Red' }}"
+    mcte_arena_id: "ARENA-TEST-001"
+    mcte_sandbox_id: "SANDBOX-TEST-001"
+    mcte_exercise_id: "EXERCISE-TEST-001"
+    mcte_vm_id: "{{ ansible_machine_id }}"
+
+  roles:
+    - wazuh-registration
+    - application-logs
+    - vm-identity
+    - custom-configuration
