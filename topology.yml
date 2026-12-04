@@ -1,0 +1,46 @@
+
+name: mcte-nginx-juiceshop
+
+hosts:
+  - name: nginx
+    base_box:
+      image: Ubuntu-Nginx-WebServer
+      mgmt_user: ubuntu
+    flavor: standard.small
+
+  - name: juiceshop
+    base_box:
+      image: Ubuntu-JuiceShop-Application
+      mgmt_user: ubuntu
+    flavor: mcte.webdashboard
+
+routers:
+  - name: edge
+    base_box:
+      image: debian-12-x86_64
+      mgmt_user: debian
+    flavor: standard.small
+
+wan:
+  name: wan
+  cidr: 100.64.1.0/24
+
+networks:
+  - name: lan
+    cidr: 10.50.20.0/24
+
+net_mappings:
+  - host: nginx
+    network: lan
+    ip: 10.50.20.10
+
+  - host: juiceshop
+    network: lan
+    ip: 10.50.20.20
+
+router_mappings:
+  - router: edge
+    network: lan
+    ip: 10.50.20.1
+
+groups: []
